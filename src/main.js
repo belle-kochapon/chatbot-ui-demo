@@ -58,9 +58,15 @@ class ChatbotUI {
 setupToggleListener() {
   const toggleButton = document.getElementById('chat-toggle');
   const chatWindow = document.getElementById('chat-window');
+  const closeButton = document.getElementById('chat-close');
 
   toggleButton.addEventListener('click', () => {
     chatWindow.classList.toggle('hidden');
+  });
+
+  // Close chat window when the close button is clicked
+  closeButton.addEventListener('click', () => {
+    chatWindow.classList.add('hidden');
   });
 }
 
