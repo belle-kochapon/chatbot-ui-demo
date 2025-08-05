@@ -4,7 +4,18 @@ class ChatbotUI {
     this.root = document.getElementById(rootId);
     this.renderToggle(); 
     this.renderChatWindow();
+
+    // Get references to DOM Elements
+    this.chatWindow = document.getElementById('chat-window');
+    this.messageContainer = this.chatWindow.querySelector('.overflow-y-auto'); // the container where messages will be displayed
+    this.messageInput = this.chatWindow.querySelector('textarea');
+    this.sendButton = this.chatWindow.querySelector('.send-button');
+
+    // Event Listeners
     this.setupToggleListener();
+
+    // Welcome message
+    this.renderMessage('Hello! How can I help you today?', 'bot');
   }
 
   // Chat Toggle 
@@ -33,9 +44,11 @@ class ChatbotUI {
           </svg>
         </button>
       </div>
-      <div class="flex-1 p-3 overflow-y-auto">
+   
+      <div class="flex-1 p-3 overflow-y-auto space-y-2">
         <!-- Messages will go here -->
       </div>
+
       <div class="p-3 border-t border-gray-200">
         <div class="flex items-center gap-2">
           <textarea
@@ -53,6 +66,25 @@ class ChatbotUI {
   `;
   this.root.insertAdjacentHTML('beforeend', chatHTML);
 }
+
+  // Conversation Window
+  renderMessage(text, sender) {
+    const isUser = sender === 'user';
+    const messageClass = isUser ? 'bg-indigo-600 text-white self-end' : 'bg-gray-200 text-gray-800 self-start';
+    const messageHTML = `
+      <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+        <div class="rounded-xl px-4 py-2 max-w-[80%] ${messageClass}">
+          ${text}
+        </div>
+      </div>
+    `;
+    this.messageContainer.insertAdjacentHTML('beforeend', messageHTML);
+    // Automatically scroll to the bottom of the chat window
+    this.messageContainer.scrollTop = this.messageContainer.scrollHeight;
+    
+    // To allow the element to be removed later
+    return this.messageContainer.lastElementChild;
+  }
 
   // Open/Close Chat Window
 setupToggleListener() {
