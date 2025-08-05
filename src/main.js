@@ -102,7 +102,60 @@ setupToggleListener() {
   closeButton.addEventListener('click', () => {
     chatWindow.classList.add('hidden');
   });
+
+  // Send message
+  this.messageInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault(); // Prevents a new line from being added
+        this.handleSendMessage();
+      }
+    });
+
+    this.sendButton.addEventListener('click', () => {
+      this.handleSendMessage();
+    });
 }
+
+// Handles sending a message, either from the user or the bot.
+  async handleSendMessage() {
+    const userMessage = this.messageInput.value.trim();
+    if (userMessage) {
+      // 1. Display the user's message in the chat window.
+      this.renderMessage(userMessage, 'user');
+      this.messageInput.value = '';
+      this.messageInput.style.height = 'auto'; // Reset the textarea height
+
+      // 2. Display a loading message while waiting for the response.
+      const loadingMessageElement = this.renderMessage('Thinking...', 'bot');
+
+      // 3. Call the mock API to get the bot's response.
+      try {
+        const botResponse = await this.simulateApiCall(userMessage);
+        // 4. Remove the loading message and display the actual bot response.
+        if (loadingMessageElement) loadingMessageElement.remove();
+        this.renderMessage(botResponse, 'bot');
+      } catch (error) {
+        console.error('API call failed:', error);
+        if (loadingMessageElement) loadingMessageElement.remove();
+        this.renderMessage('Sorry, I am unable to respond right now.', 'bot');
+      }
+    }
+  }
+
+  // Simulates an API call to a backend webhook.
+  // This is a placeholder that you will replace with your real API call later.
+  async simulateApiCall(userMessage) {
+    // This is a placeholder for the actual API call to the webhook.
+    // Replace this with your `fetch` call when the backend is ready.
+    console.log(`Simulating API call for message: "${userMessage}"`);
+
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    // A simple mock response
+    return `This is a simulated response to your question: "${userMessage}".`;
+  }
+
 
 }
 
