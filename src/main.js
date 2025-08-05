@@ -44,7 +44,7 @@ class ChatbotUI {
           </svg>
         </button>
       </div>
-   
+
       <div class="flex-1 p-3 overflow-y-auto space-y-2">
         <!-- Messages will go here -->
       </div>
@@ -57,9 +57,11 @@ class ChatbotUI {
             class="flex-1 resize-none border rounded px-2 py-1 focus:outline-none overflow-hidden"
             oninput="this.style.height = ''; this.style.height = this.scrollHeight + 'px';"
           ></textarea>
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
-          </svg>
+          <button class="send-button text-gray-600">
+            <svg xmlns="http://www.w3.org/200/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+            </svg>
+          </button>
         </div>
       </div>
     </div>
