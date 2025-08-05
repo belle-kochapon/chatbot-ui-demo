@@ -75,7 +75,7 @@ class ChatbotUI {
     const messageClass = isUser ? 'bg-indigo-600 text-white self-end' : 'bg-gray-200 text-gray-800 self-start';
     const messageHTML = `
       <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
-        <div class="rounded-xl px-4 py-2 max-w-[80%] ${messageClass}">
+        <div class="rounded-xl px-4 py-2 max-w-[80%] ${messageClass} break-words">
           ${text}
         </div>
       </div>
@@ -116,22 +116,22 @@ setupToggleListener() {
     });
 }
 
-// Handles sending a message, either from the user or the bot.
+// Handles sending a message from user and bot
   async handleSendMessage() {
     const userMessage = this.messageInput.value.trim();
     if (userMessage) {
-      // 1. Display the user's message in the chat window.
+      // User's message
       this.renderMessage(userMessage, 'user');
       this.messageInput.value = '';
       this.messageInput.style.height = 'auto'; // Reset the textarea height
 
-      // 2. Display a loading message while waiting for the response.
-      const loadingMessageElement = this.renderMessage('Thinking...', 'bot');
+      // Loading message
+      const loadingMessageElement = this.renderMessage('...', 'bot');
 
-      // 3. Call the mock API to get the bot's response.
+      // Call the mock API to get the bot's response.
       try {
         const botResponse = await this.simulateApiCall(userMessage);
-        // 4. Remove the loading message and display the actual bot response.
+        // Remove the loading message and display the actual bot response.
         if (loadingMessageElement) loadingMessageElement.remove();
         this.renderMessage(botResponse, 'bot');
       } catch (error) {
